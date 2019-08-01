@@ -1,5 +1,5 @@
 # 概述
-[Breeze](https://github.com/weibreeze/breeze)是一个跨语言序列化协议与服务描述schema，与protobuf类似，但更加易用并且提供对旧对象的兼容性。
+[Breeze](https://github.com/weibreeze/breeze)是一个跨语言序列化协议与服务描述schema，与protobuf类似，但更加易用并且提供对旧对象的兼容能力。
 
 # 功能
 - 支持多语言。提供[Java](https://github.com/weibreeze/breeze), [Golang](https://github.com/weibreeze/breeze-go), [PHP](https://github.com/weibreeze/breeze-php), [CPP](https://github.com/weibreeze/breeze-cpp)等版本实现。
