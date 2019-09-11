@@ -87,6 +87,31 @@ enum 名称{
 service用来描述服务。目前由service自动生成不同语言Motan服务的功能暂未实现。
 ## 序列化协议格式
 
-
+| 数据类型 | type(1 byte)  | 序列化格式 | 说明 |
+|--------|-----------|---------|--------------|
+| direct string      | 0x00~0x3E    | type + utf8string    | 长度小于63的字符串使用，不需要使用额外的字节来表示长度|
+| string      | 0x3F     | type + size(varInt) + utf8string  | 类型+utf8编码字符串长度+utf8编码的字符串内容|
+| direct int32 | 0x40~0x7E  | type |   -16~46之间的数字使用，其中0为0x50 |
+|  int32| 0x7F | type + zigzag int32 | 类型+ zigzag编码后的数值 |
+|  direct int64| 0x80\~0x97(-0x80~-0x69) | type | -8~15之间的数字使用，其中0为0x88 (-0x78) |
+| int64 | 0x98(-0x68) | type + zigzag int64 | 类型+ zigzag编码后的数值 |
+| null | 0x99(-0x67) | type | 空对象 |
+| true | 0x9a(-0x66) | type | 布尔值true |
+| false | 0x9b(-0x65) | type | 布尔值false |
+| byte | 0x9c(-0x64) | type + byte | 单字节 |
+| bytes | 0x9d(-0x63) | type + length(4byte) + bytes | 字节数组 |
+| int16 | 0x9e(-0x62) | type + int16(2byte) |  |
+| float32 | 0x9f(-0x61) | type + 4byte |  |
+| float64 | 0xa0(-0x60) | type + 8byte |  |
+| map | 0xd9(-0x27) | type + elemSize(varInt) + kType1 + key1 + vType1 + value1… | 类型+map中键值对的数量，每对key、value都按各自类型递归序列化 |
+| array | 0xda(-0x26) | type + elemSize(varInt) + vType1 + value1 …	 | 同map |
+| packed map | 0xdb(-0x25) | type + elemSize(varInt) + kType + vType + untyped key1 + untyped value1+untyped key2 +untyped value2 … | 类型+map键值对数量+key的type+value的type，然后顺序写入不带类型信息的key，value值。特别注意message类型，message的name或者ref index都算在类型中 |
+| packed array | 0xdc(-0x24) | type + elemSize(varInt) + vType +untyped value1 + untyped value2+ … | 同packed map |
+| schema | 0xdd(-0x23) | reserve |  |
+| message | 0xde(-0x22) | type + name(untyped string) + length(4byte) + field index+ field +... | 类型+message 名称+加固定4字节内容长度，message内容部分是非默认值的所有field按 index + field |
+| ref message | 0xdf(-0x21) | type + refIndex(varInt) + length(4byte) + content | 类型+ message在本次序列化中出现的index + message内容 |
+| direct ref message | 0xe0\~0xff(-0x20~-0x01) | type + length(4byte) + content | 当message 引用的index小于等于32时，type类型计算方法为ref message + index |
+| undefined | 0xa1\~0xd8(-0x5f~-0x28) |  | reserve 保留类型编号，方便后续扩展|
 
 # Breeze服务描述
+TODO 目前暂未实现。
