@@ -12,6 +12,10 @@
 
 * [快速入门](zh_quickstart)
 
-* [自定义serializer](zh_serializer)
+* [自定义Serializer](zh_serializer)
+
+* [实现SerializerResolver](zh_serializerResolver)
+
+* [自动生成Breeze Schema](zh_autoGenSchema)
 
 * [协议说明](zh_protocol)
