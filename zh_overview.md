@@ -18,4 +18,6 @@
 
 * [自动生成Breeze Schema](zh_autoGenSchema)
 
+* [序列化PB对象](zh_serializerPB)
+
 * [协议说明](zh_protocol)
