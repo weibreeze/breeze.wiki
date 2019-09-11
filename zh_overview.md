@@ -12,6 +12,6 @@
 
 * [快速入门](zh_quickstart)
 
-* [用户指南](zh_userguide)
+* [自定义serializer](zh_serializer)
 
 * [协议说明](zh_protocol)
