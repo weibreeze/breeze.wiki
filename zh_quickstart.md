@@ -67,6 +67,8 @@
   
   5. Breeze Message编解码
   
+*序列化的类必须有无参的构造函数，否则需要实现[自定义Serializer](https://github.com/weibreeze/breeze/wiki/zh_serializer#自定义serializer)来进行编解码。*
+
   ```java
           //编码
           BreezeBuffer buffer = new BreezeBuffer(256);// 设置合适的buffer大小
