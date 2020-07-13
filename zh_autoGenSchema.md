@@ -9,7 +9,7 @@
             <plugin>
                 <groupId>com.weibo</groupId>
                 <artifactId>breeze-maven-plugin</artifactId>
-                <version>1.1.3</version>
+                <version>0.1.3</version>
                 <executions>
                     <execution>
                         <goals>
